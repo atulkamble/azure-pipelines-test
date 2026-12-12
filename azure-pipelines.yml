@@ -37,9 +37,6 @@ stages:
           - script: dotnet --version
             displayName: 'Checking .NET Version'
 
-          - script: dotnet restore helloworld.csproj
-            displayName: 'Restoring .NET Dependencies'
-
           - script: dotnet build helloworld.csproj --no-restore
             displayName: 'Building .NET Program'
 
