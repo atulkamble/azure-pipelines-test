@@ -42,3 +42,14 @@ stages:
 
           - script: dotnet run --file helloworld.cs
             displayName: 'Running Hello World .NET Program'
+
+  -stage: NodeJS
+    dependsOn: DotNet
+    jobs:
+      - job: NodeJSBuildJob
+        steps:
+          - script: node --version
+            displayName: 'Checking Node.js Version'
+
+          - script: node index.js
+            displayName: 'Running Hello World Node.js Program'          
