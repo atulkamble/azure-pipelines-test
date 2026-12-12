@@ -7,7 +7,7 @@ pool:
 stages:
   - stage: Python
     jobs:
-      - job: BuildJob
+      - job: PythonBuildJob
         steps:
           - script: python --version
             displayName: 'Checking Python Version'
