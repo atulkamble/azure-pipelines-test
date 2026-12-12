@@ -34,13 +34,19 @@ stages:
           - script: java helloworld
             displayName: 'Running Hello World Java Program'
 
-  stage: DotNetBuild
+  - stage: DotNetBuild
     dependsOn: JavaBuild
     jobs:
       - job: DotNetBuildJob
-        steps:          
+        steps:
           - script: dotnet --version
             displayName: 'Checking .NET Version'
-            
-          - script: dotnet run helloworld.csproj
-            displayName: 'Running Hello World .NET Program'  
+
+          - script: dotnet restore helloworld.csproj
+            displayName: 'Restoring .NET Dependencies'
+
+          - script: dotnet build helloworld.csproj --no-restore
+            displayName: 'Building .NET Program'
+
+          - script: dotnet run --project helloworld.csproj --no-build
+            displayName: 'Running Hello World .NET Program'
