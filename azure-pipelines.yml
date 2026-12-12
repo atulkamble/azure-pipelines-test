@@ -18,16 +18,18 @@ stages:
       - job: RunJob
         steps:
           - script: python helloworld.py
-            displayName: 'Running Hello World Script'          
-  
-  -stage: JavaBuild
+            displayName: 'Running Hello World Script'
+
+  - stage: JavaBuild
     dependsOn: Run
     jobs:
       - job: JavaBuildJob
         steps:
-          -script: java --version
+          - script: java --version
             displayName: 'Checking Java Version'
+
           - script: javac helloworld.java
             displayName: 'Compiling Hello World Java Program'
+
           - script: java helloworld
-            displayName: 'Running Hello World Java Program'          
+            displayName: 'Running Hello World Java Program'
