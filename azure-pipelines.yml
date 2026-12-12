@@ -34,6 +34,11 @@ stages:
           - script: java helloworld
             displayName: 'Running Hello World Java Program'
 
+  stage: DotNetBuild
+    dependsOn: JavaBuild
+    jobs:
+      - job: DotNetBuildJob
+        steps:          
           - script: dotnet --version
             displayName: 'Checking .NET Version'
             
