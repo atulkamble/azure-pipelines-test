@@ -40,5 +40,5 @@ stages:
           - script: dotnet build helloworld.cs --no-restore
             displayName: 'Building .NET Program'
 
-          - script: dotnet run --project helloworld.cs --no-build
+          - script: dotnet run --project helloworld.cs 
             displayName: 'Running Hello World .NET Program'
