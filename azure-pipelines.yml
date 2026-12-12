@@ -5,16 +5,18 @@ pool:
   vmImage: 'ubuntu-latest'
 
 stages:
+  # Stage 1 - Python
   - stage: Python
     jobs:
       - job: PythonBuildJob
         steps:
           - script: python --version
             displayName: 'Checking Python Version'
-          
-          - script: python helloworld.py
-            displayName: 'Running Hello World Script'
 
+          - script: python helloworld.py
+            displayName: 'Running Hello World Python Program'
+
+  # Stage 2 - Java
   - stage: Java
     dependsOn: Python
     jobs:
@@ -29,11 +31,18 @@ stages:
           - script: java helloworld
             displayName: 'Running Hello World Java Program'
 
+  # Stage 3 - .NET
   - stage: DotNet
     dependsOn: Java
     jobs:
       - job: DotNetBuildJob
         steps:
+          - task: UseDotNet@2
+            displayName: 'Installing .NET 10 SDK'
+            inputs:
+              packageType: 'sdk'
+              version: '10.x'
+
           - script: dotnet --version
             displayName: 'Checking .NET Version'
 
@@ -43,7 +52,8 @@ stages:
           - script: dotnet run --file helloworld.cs
             displayName: 'Running Hello World .NET Program'
 
-  -stage: NodeJS
+  # Stage 4 - Node.js
+  - stage: NodeJS
     dependsOn: DotNet
     jobs:
       - job: NodeJSBuildJob
@@ -52,4 +62,4 @@ stages:
             displayName: 'Checking Node.js Version'
 
           - script: node index.js
-            displayName: 'Running Hello World Node.js Program'          
+            displayName: 'Running Hello World Node.js Program'
